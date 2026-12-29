@@ -1,0 +1,17 @@
+name: Attach verified Windows preview
+on:
+  push:
+    branches: [publish-preview]
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and upload the preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/htx0612-ymbk/AppSpeaker/f760f5942abb5776e413a7db4bc714ebdf55ad1d/AppSpeaker-Win11-x64.zip -o AppSpeaker-Win11-x64.zip
+          echo 'a449872f113bf2b3aca9c8e8be58e34da6903f43a04177b2154b84e88c635ddb  AppSpeaker-Win11-x64.zip' | sha256sum -c -
+          gh release upload v0.1.0-beta.1 AppSpeaker-Win11-x64.zip --repo htx0612-ymbk/AppSpeaker
