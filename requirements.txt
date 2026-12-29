@@ -1,0 +1,5 @@
+pyatv==0.18.0
+pycaw==20260927
+sounddevice==0.5.3
+pystray==0.19.5
+Pillow==11.3.0

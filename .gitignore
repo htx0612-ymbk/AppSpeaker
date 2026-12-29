@@ -1,0 +1,8 @@
+__pycache__/
+*.zip
+*.json
+*.log
+.venv/
+.env*
+runtime/
+*.wav
